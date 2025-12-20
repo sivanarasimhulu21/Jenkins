@@ -64,8 +64,8 @@ curl -fsSL https://pkg.jenkins.io/debian-stable/jenkins.io-2023.key | sudo tee \
  echo deb [signed-by=/usr/share/keyrings/jenkins-keyring.asc] \
   https://pkg.jenkins.io/debian-stable binary/ | sudo tee \
   /etc/apt/sources.list.d/jenkins.list > /dev/null
-```
-``` sudo apt-get update 
+
+ sudo apt-get update 
 
 sudo apt-get install jenkins
 
@@ -80,8 +80,7 @@ sudo apt-get install jenkins
  
 ### Get the initial administrative password 
 
-	``` sudo cat /var/lib/jenkins/secrets/initialAdminPassword
-	```
+	``` sudo cat /var/lib/jenkins/secrets/initialAdminPassword```
 
 	pwd : { you get the password in that file} 
 
