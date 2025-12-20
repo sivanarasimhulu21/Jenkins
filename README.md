@@ -5,20 +5,21 @@ This repository provides a complete hands-on guide to Jenkins, covering installa
 
 ## What we discussed in this file
 
-### Jenkins installation and initial setup
+#### Jenkins installation and initial setup
 
-### Creating and managing Jenkins jobs
+#### Creating and managing Jenkins jobs
 
-### Declarative CI/CD pipeline creation using Jenkinsfile
+#### Declarative CI/CD pipeline creation using Jenkinsfile
 
-### Automating build, test, and deployment stages
+#### Automating build, test, and deployment stages
 
-### Integrating Jenkins with GitHub
+#### Integrating Jenkins with GitHub
 
-### DevOps automation best practices with springboot example
+#### DevOps automation best practices with springboot example
 
 # Jenkins Installation
-First we need login into the instance  for that follow the below
+First we need login into the instance  
+for that follow the below
 
 ### 1: Create and Log in to Your AWS Account
 1. Go to [https://aws.amazon.com/](https://aws.amazon.com/). 
@@ -79,7 +80,8 @@ sudo apt-get install jenkins
  
 ### Get the initial administrative password 
 
-	``` sudo cat /var/lib/jenkins/secrets/initialAdminPassword```
+	``` sudo cat /var/lib/jenkins/secrets/initialAdminPassword
+	```
 
 	pwd : { you get the password in that file} 
 
@@ -105,7 +107,8 @@ sudo apt-get install jenkins
 
 ```touch shimbu.txt
 echo "Hello Guys, Welcome to Jenkins sample job creation" >> shimbu.txt
-echo "Done..!!"```
+echo "Done..!!"
+```
 
 4) Apply and Save
 
@@ -118,7 +121,7 @@ Note: With above steps we have created JENKINS Job
 
 => Jenkins Home Directory in EC2 : /var/lib/jenkins/workspace/
 
-		$ cd /var/lib/jenkins/workspace/
+		``` cd /var/lib/jenkins/workspace/ ```
 
 7) Go to Jenkins home directory and check for the job name --> check the file created inside the job
 
