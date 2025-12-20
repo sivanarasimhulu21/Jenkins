@@ -120,7 +120,7 @@ Note: With above steps we have created JENKINS Job
 
 => Jenkins Home Directory in EC2 : /var/lib/jenkins/workspace/
 
-		``` cd /var/lib/jenkins/workspace/ ```
+		```cd /var/lib/jenkins/workspace/```
 
 7) Go to Jenkins home directory and check for the job name --> check the file created inside the job
 
