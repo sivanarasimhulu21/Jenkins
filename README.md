@@ -146,9 +146,7 @@ Note: With above steps we have created JENKINS Job
 ```pipeline {
     agent any
     
-    tools{
-        maven 'Maven-3.9.9'
-    }
+    
     stages {
         stage('clone') {
             steps {
