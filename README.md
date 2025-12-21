@@ -143,10 +143,9 @@ Note: With above steps we have created JENKINS Job
 - You have now created a script-based Jenkins job
 - Now you use the below shell script for sample one
   
-```pipeline {
+```
+pipeline {
     agent any
-    
-    
     stages {
         stage('clone') {
             steps {
