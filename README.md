@@ -124,6 +124,176 @@ Note: With above steps we have created JENKINS Job
 
 7) Go to Jenkins home directory and check for the job name --> check the file created inside the job
 
+## Create Jenkins Pipeline Job
+ 1)Open Jenkins Dashboard
+
+2)Click New Item
+
+3)Enter job name:
+
+    sample-pipeline-job
+
+
+- Do NOT select Freestyle Project
+
+-Select Pipeline
+
+4)Click OK
+
+- You have now created a script-based Jenkins job
+- Now you use the below shell script for sample one
+  
+```pipeline {
+    agent any
+    
+    tools{
+        maven 'Maven-3.9.9'
+    }
+    stages {
+        stage('clone') {
+            steps {
+             echo 'sample clone;
+            }
+        }
+        stage('Test'){
+            steps{
+                 echo 'sample test'
+            }
+        }
+        stage('build'){
+            steps {
+               echo 'sample build'
+            }
+        }
+        stage('deploy'){
+            steps{
+               echo 'sample deploy'
+            }
+        }
+    }
+}
+```
+- After writing the this script then save and Apply 
+- After that all click 'build now' then it will execute the this  All stages
+## Spring boot Application deployed in Jenkins
+
+#### Step 1: Create Jenkins Pipeline Job
+
+- Open Jenkins Dashboard
+
+- Click New Item
+
+- Enter job name:
+
+springboot-pipeline-job
+
+
+- Do NOT select Freestyle Project
+
+- Select Pipeline
+
+- Click OK
+
+ You have now created a script-based Jenkins job
+
+#### Step 2: Use Pipeline Script from GitHub
+
+-In Job Configuration:
+
+-Scroll to Pipeline section
+
+---------------------------------------------------
+Option                                  	Value
+---------------------------------------------------
+Definition                    Pipeline script from SCM
+SCM                           Git
+Repository URL	              https://github.com/sivanarasimhulu21/Spring-Boot
+Branch	                      main
+Script Path	                  Jenkinsfile
+--------------------------------------------------------
+-Click Save
+
+#### Step 3: Jenkinsfile (SCRIPT YOU NEED)
+
+Make sure your GitHub repo has this Jenkinsfile:
+```
+pipeline {
+    agent any
+
+    tools {
+        maven 'Maven3'
+        jdk 'Java17'
+    }
+
+    triggers {
+        githubPush()
+    }
+
+    stages {
+
+        stage('Checkout Code') {
+            steps {
+                git branch: 'main',
+                    url: 'https://github.com/sivanarasimhulu21/Spring-Boot'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                sh 'mvn clean package'
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                sh '''
+                echo "Stopping old application..."
+                pkill -f hello-0.0.1-SNAPSHOT.jar || true
+
+                echo "Starting application..."
+                nohup java -jar target/hello-0.0.1-SNAPSHOT.jar > app.log 2>&1 &
+                '''
+            }
+        }
+    }
+}
+```
+
+#### Step 4: Build the Job
+-Option 1 (Manual)
+
+Click Build Now
+
+-Option 2 (Automatic – Recommended)
+
+Push code change to GitHub
+
+-Jenkins starts automatically (Webhook)
+
+#### Step 5: Verify It Is NOT Freestyle
+
+In job details page:
+
+You will see Stages View
+
+No “Build Steps” tab
+
+Console shows Pipeline syntax
+
+ That confirms it’s a Pipeline job
+
+ #### Step 6: Verify Output
+
+Open:
+
+http://<EC2-PUBLIC-IP>:9090
+
+
+You’ll see:
+
+HI ....Hello welcome to Devops Practice
+
+
 
 
 
