@@ -152,7 +152,7 @@ Note: With above steps we have created JENKINS Job
     stages {
         stage('clone') {
             steps {
-             echo 'sample clone;
+             echo 'sample clone'
             }
         }
         stage('Test'){
@@ -210,6 +210,7 @@ SCM                           Git
 Repository URL	              https://github.com/sivanarasimhulu21/Spring-Boot
 Branch	                      main
 Script Path	                  Jenkinsfile
+
 --------------------------------------------------------
 -Click Save
 
@@ -286,12 +287,10 @@ Console shows Pipeline syntax
 
 Open:
 
-http://<EC2-PUBLIC-IP>:9090
+http:<EC2-PUBLIC-IP>:9090
 
 
-You’ll see:
-
-HI ....Hello welcome to Devops Practice
+You’ll see: HI ....Hello welcome to Devops Practice
 
 
 
